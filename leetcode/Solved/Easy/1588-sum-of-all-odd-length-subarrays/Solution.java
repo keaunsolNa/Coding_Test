@@ -1,23 +1,24 @@
 class Solution {
     public int sumOddLengthSubarrays(int[] arr) {
-        
-        int length = arr.length;
 
-        int[] odd = new int[length];
-      
-        int[] even = new int[length];
-      
-        odd[0] = arr[0];
-        int totalSum = odd[0];
-      
-        for (int i = 1; i < length; ++i) {
+        // oddSum / evenSum: 직전 인덱스에서 끝나는 홀수 / 짝수 길이 부분 배열의 합.
+        // 점화식이 바로 앞 값만 참조하므로 길이 n 배열 대신 변수 두 개로 충분하다.
+        int oddSum = arr[0];
+        int evenSum = 0;
+        int totalSum = oddSum;
 
-            odd[i] = even[i - 1] + arr[i] * (i / 2 + 1);
-            even[i] = odd[i - 1] + arr[i] * ((i + 1) / 2);
-          
-            totalSum += odd[i];
+        for (int i = 1; i < arr.length; ++i) {
+
+            // i 에서 끝나는 홀수 길이 = (i - 1 에서 끝나는 짝수 길이 i / 2 개) + arr[i] 단독 1개
+            int nextOddSum = evenSum + arr[i] * (i / 2 + 1);
+            // i 에서 끝나는 짝수 길이 = i - 1 에서 끝나는 홀수 길이 (i + 1) / 2 개
+            int nextEvenSum = oddSum + arr[i] * ((i + 1) / 2);
+
+            oddSum = nextOddSum;
+            evenSum = nextEvenSum;
+            totalSum += oddSum;
         }
-      
+
         return totalSum;
     }
 }
