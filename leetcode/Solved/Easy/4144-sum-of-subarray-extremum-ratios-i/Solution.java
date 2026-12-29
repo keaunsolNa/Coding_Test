@@ -5,21 +5,16 @@ class Solution {
 
         for (int i = 0; i < nums.length; i++) {
 
+            double min = nums[i];
+            double max = nums[i];
+
             for (int j = i; j < nums.length; j++) {
 
-                double min = Double.MAX_VALUE;
-                double max = 0;
-
-                for (int k = i; k <= j; k++) {
-
-                    min = Math.min(min, nums[k]);
-                    max = Math.max(max, nums[k]);
-                }
+                min = Math.min(min, nums[j]);
+                max = Math.max(max, nums[j]);
 
                 sum += max / min;
-
             }
-
         }
 
         return sum;

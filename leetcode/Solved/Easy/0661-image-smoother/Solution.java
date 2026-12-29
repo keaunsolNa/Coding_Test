@@ -10,18 +10,18 @@ class Solution {
             for (int j = 0 ; j < n; j++) {
 
                 int sum = 0;
-                int hab = 0;
+                int count = 0;
                 
                 for (int x = Math.max(i - 1, 0); x <= Math.min(i + 1, m - 1); x++) {
 
                     for (int y = Math.max(j - 1, 0); y <= Math.min(j + 1, n - 1); y++) {
 
                         sum += img[x][y];
-                        hab++;            
+                        count++;
                     }
                 }
 
-                smoother[i][j] = sum / hab;
+                smoother[i][j] = sum / count;
             }
         }
 

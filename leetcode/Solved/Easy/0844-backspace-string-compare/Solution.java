@@ -1,49 +1,33 @@
 class Solution {
     public boolean backspaceCompare(String s, String t) {
-        
-        String removeS = "";
-        String removeT = "";
-        char[] sArr = s.toCharArray();
-        char[] tArr = t.toCharArray();
+
+        int i = nextCharIndex(s, s.length() - 1);
+        int j = nextCharIndex(t, t.length() - 1);
+
+        while (i >= 0 && j >= 0) {
+
+            if (s.charAt(i) != t.charAt(j)) {
+                return false;
+            }
+
+            i = nextCharIndex(s, i - 1);
+            j = nextCharIndex(t, j - 1);
+        }
+
+        return i < 0 && j < 0;
+    }
+
+    // index 이하에서 백스페이스로 지워지지 않는 가장 가까운 문자의 위치 (없으면 음수)
+    private int nextCharIndex(String str, int index) {
+
         int remover = 0;
 
-        for (int i = sArr.length - 1; i >= 0; i--) {
+        while (index >= 0 && (str.charAt(index) == '#' || remover > 0)) {
 
-            if (sArr[i] == '#') {
-
-                remover++;                
-                continue;
-            }
-
-            else if (remover > 0) {
-                remover--;
-                continue;
-            }
-
-            removeS += sArr[i] + "";
+            remover += str.charAt(index) == '#' ? 1 : -1;
+            index--;
         }
 
-        remover = 0;
-        
-        for (int i = tArr.length - 1; i >= 0; i--) {
-
-            if (tArr[i] == '#') {
-
-                remover++;                
-                continue;
-            }
-
-            else if (remover > 0) {
-                remover--;
-                continue;
-            }
-
-            removeT += tArr[i] + "";
-        }
-
-        
-        System.out.println(removeS + "-" + removeT);
-        
-        return removeS.equals(removeT);
+        return index;
     }
 }
